@@ -224,10 +224,8 @@ Progress and data quality reports appear in the console or log file.
 
 ## Sample KPIs
 
-- Total Transactions & Revenue  
-- Average Review Score per Seller  
-- Product Performance Over Time  
-- Seller Activity & Soft Deletion Trends
+- Total Revenue  
+- Total Customers
 ---
 
 # 📈 Key Insights
@@ -248,7 +246,7 @@ A broad and diverse base of **3,095 sellers** across Brazil supports a wide rang
 ## 5. **Operational Performance**
 - **93.23%** of orders are delivered on time, contributing to high customer satisfaction.  
 - **97.34%** of all orders are successfully completed, leaving room for optimization of canceled or delayed orders.
-"""
+
 # 💡 Strategic Suggestions
 
 ## 1. **Uncover the Dips**
@@ -270,4 +268,4 @@ By reaching untapped markets, we can broaden our reach and build a fresh, loyal 
 ## 5. **Weekend Adventure**
 Leverage the different rhythm of weekend purchasing behavior.  
 Create weekend-specific promotions to capitalize on this trend and maximize engagement during peak leisure times.
-"""
+
