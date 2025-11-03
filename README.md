@@ -227,10 +227,47 @@ Progress and data quality reports appear in the console or log file.
 - Total Transactions & Revenue  
 - Average Review Score per Seller  
 - Product Performance Over Time  
-- Seller Activity & Soft Deletion Trends  
+- Seller Activity & Soft Deletion Trends
+---
 
-# 🧠 Authors
+# 📈 Key Insights
 
-👩💻 [Name 1]  
-👨💻 [Name 2]  
-👩💻 [Name 3]
+## 1. **Steady Growth**
+Revenue showed consistent growth over three years, peaking in **November 2017**. However, a decline in **August–September 2018** suggests potential seasonal or operational factors worth deeper analysis.
+
+## 2. **Customer Engagement**
+The platform demonstrates strong customer satisfaction, with **96K unique customers** and an **average review score of 4.09** across all categories.
+
+## 3. **Seller Network**
+A broad and diverse base of **3,095 sellers** across Brazil supports a wide range of product offerings and market resilience.
+
+## 4. **Category & Regional Insights**
+- *“Bed Bath and Table”* dominates total orders, while *“Health Beauty”* and *“Watches Gift”* lead in overall revenue.  
+- **São Paulo**, **Minas Gerais**, and **Paraná** are top-performing states in both orders and revenue generation.
+
+## 5. **Operational Performance**
+- **93.23%** of orders are delivered on time, contributing to high customer satisfaction.  
+- **97.34%** of all orders are successfully completed, leaving room for optimization of canceled or delayed orders.
+"""
+# 💡 Strategic Suggestions
+
+## 1. **Uncover the Dips**
+Let's dive into the reasons behind the noticeable revenue drop in **August and September 2018**.  
+By understanding the triggers, we can steer clear of such dips in the future and ensure steady growth.
+
+## 2. **Nurture Categories**
+Give extra attention to categories that might not be performing as well.  
+Through focused marketing efforts and engaging campaigns, we can bring them back into the spotlight and boost their performance.
+
+## 3. **Empower Reviews**
+Encourage customers to share their experiences through reviews.  
+This will enhance credibility across categories and build a stronger sense of trust with our customer base.
+
+## 4. **Expand Horizons**
+Explore new regions where we’re not yet prominent.  
+By reaching untapped markets, we can broaden our reach and build a fresh, loyal customer base.
+
+## 5. **Weekend Adventure**
+Leverage the different rhythm of weekend purchasing behavior.  
+Create weekend-specific promotions to capitalize on this trend and maximize engagement during peak leisure times.
+"""
