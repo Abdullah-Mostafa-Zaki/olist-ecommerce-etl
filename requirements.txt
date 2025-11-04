@@ -1,0 +1,8 @@
+pandas
+flask
+flask-caching
+pyodbc
+requests
+numpy
+SQLAlchemy
+schedule
