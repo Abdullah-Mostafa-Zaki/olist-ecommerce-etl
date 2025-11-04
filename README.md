@@ -1,6 +1,7 @@
 # 🛒 E-Commerce Data Integration & Visualization Project
 
 ## 📘 Project Overview
+
 This project implements a complete data engineering and analytics pipeline for an **E-Commerce system** using the **Olist dataset**.  
 It covers all stages of the data lifecycle — from data ingestion, cleaning, and database integration to **API development** and **visualization in Power BI**.  
 The goal is to create a reliable and automated data pipeline that ensures **data consistency**, enables smooth reporting, and provides valuable business insights.
@@ -10,10 +11,11 @@ The goal is to create a reliable and automated data pipeline that ensures **data
 ## 🏗️ Project Architecture
 
 ### Main Components
-1. **SQL Server Database** – Stores all cleaned and transformed Olist data.  
-2. **Python ETL Pipelines** – Automate extraction, transformation, and loading.  
-3. **REST API** – Provides access to raw Payment and Review data in JSON format.  
-4. **Power BI Dashboard** – Visualizes KPIs, trends, and insights.  
+
+1. **SQL Server Database** – Stores all cleaned and transformed Olist data.
+2. **Python ETL Pipelines** – Automate extraction, transformation, and loading.
+3. **REST API** – Provides access to raw Payment and Review data in JSON format.
+4. **Power BI Dashboard** – Visualizes KPIs, trends, and insights.
 5. **Error Handling & Logging** – Monitors and reports data quality issues.
 
 ---
@@ -22,41 +24,42 @@ The goal is to create a reliable and automated data pipeline that ensures **data
 
 The project uses the **Olist E-Commerce Dataset**, which contains information about customer orders, payments, reviews, sellers, and products.
 
-| CSV File | Description |
-|-----------|-------------|
-| olist_customers_dataset.csv | Customer information (IDs, locations) |
-| olist_geolocation_dataset.csv | ZIP code geolocation data (latitude/longitude) |
-| olist_order_items_dataset.csv | Items included in each order |
-| olist_order_payments_dataset.csv | Payment details per order |
-| olist_order_reviews_dataset.csv | Customer reviews and ratings |
-| olist_orders_dataset.csv | Main order information (timestamps, status) |
-| olist_products_dataset.csv | Product details (category, weight, dimensions) |
-| olist_sellers_dataset.csv | Seller information (location, ID) |
+| CSV File                              | Description                                         |
+| ------------------------------------- | --------------------------------------------------- |
+| olist_customers_dataset.csv           | Customer information (IDs, locations)               |
+| olist_geolocation_dataset.csv         | ZIP code geolocation data (latitude/longitude)      |
+| olist_order_items_dataset.csv         | Items included in each order                        |
+| olist_order_payments_dataset.csv      | Payment details per order                           |
+| olist_order_reviews_dataset.csv       | Customer reviews and ratings                        |
+| olist_orders_dataset.csv              | Main order information (timestamps, status)         |
+| olist_products_dataset.csv            | Product details (category, weight, dimensions)      |
+| olist_sellers_dataset.csv             | Seller information (location, ID)                   |
 | product_category_name_translation.csv | Translation of Portuguese category names to English |
 
 ---
 
 ## ⚙️ Tech Stack
 
-| Component | Technology |
-|------------|-------------|
-| Database | Microsoft SQL Server |
-| Programming | Python 3 (pandas, pyodbc, schedule, requests, logging) |
-| API Framework | Flask |
-| Data Visualization | Power BI |
-| Version Control | Git & GitHub |
+| Component          | Technology                                             |
+| ------------------ | ------------------------------------------------------ |
+| Database           | Microsoft SQL Server                                   |
+| Programming        | Python 3 (pandas, pyodbc, schedule, requests, logging) |
+| API Framework      | Flask                                                  |
+| Data Visualization | Power BI                                               |
+| Version Control    | Git & GitHub                                           |
 
 ---
 
 ## 🗄️ Database Design & Setup
 
 - **Database:** `gp`
-- **Main Tables:** Customers, Orders, Products, Sellers, Order_Items, Order_Payments, Order_Reviews, Geolocation, Product_Category_Translation  
-- **Error & Log Tables:** Track invalid data and logical inconsistencies  
-- **Soft Deletion:** Implemented via `isDeleted` column  
-- **SCD Type 2:** Used in Products table to preserve historical changes  
+- **Main Tables:** Customers, Orders, Products, Sellers, Order_Items, Order_Payments, Order_Reviews, Geolocation, Product_Category_Translation
+- **Error & Log Tables:** Track invalid data and logical inconsistencies
+- **Soft Deletion:** Implemented via `isDeleted` column
+- **SCD Type 2:** Used in Products table to preserve historical changes
 
 ### Connection String
+
 ```python
 CONN_STR = (
     "DRIVER={ODBC Driver 17 for SQL Server};"
@@ -65,6 +68,7 @@ CONN_STR = (
     "Trusted_Connection=yes;"
 )
 ```
+
 ### 🧰 Setup
 
 ## 1. Open SQL Server Management Studio (SSMS)
@@ -83,9 +87,9 @@ python ETL.py
 
 This script will:
 
-- Automatically create tables  
-- Load CSV data  
-- Insert valid records and log errors  
+- Automatically create tables
+- Load CSV data
+- Insert valid records and log errors
 
 ---
 
@@ -93,15 +97,15 @@ This script will:
 
 Each dataset is validated and cleaned during the **Transform** phase:
 
-| Table | Main Checks |
-|-------|--------------|
-| Product Category Translation | Remove duplicates, handle nulls, ensure valid category names |
-| Customers | Validate IDs, check required fields, standardize text, verify state codes |
-| Geolocation | Validate lat/lng ranges, remove invalid coordinates |
-| Sellers | Ensure unique seller IDs, log missing or null fields |
-| Products | Apply SCD2 logic, validate translations |
-| Orders | Ensure valid timestamps, check delivery and purchase logic |
-| Order Items | Validate FKs, numeric ranges, remove invalid entries |
+| Table                        | Main Checks                                                               |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Product Category Translation | Remove duplicates, handle nulls, ensure valid category names              |
+| Customers                    | Validate IDs, check required fields, standardize text, verify state codes |
+| Geolocation                  | Validate lat/lng ranges, remove invalid coordinates                       |
+| Sellers                      | Ensure unique seller IDs, log missing or null fields                      |
+| Products                     | Apply SCD2 logic, validate translations                                   |
+| Orders                       | Ensure valid timestamps, check delivery and purchase logic                |
+| Order Items                  | Validate FKs, numeric ranges, remove invalid entries                      |
 
 ✅ **Outcome:**  
 All inconsistencies (duplicates, nulls, invalid logic) are logged into **ErrorTables** or **UnlogicalLog** for transparency.
@@ -114,12 +118,12 @@ The `run_et_pipeline()` function is **idempotent**, meaning it can run multiple 
 
 ## Workflow
 
-1. **Connect & Create Tables** – Verifies SQL structure.  
-2. **Extract** – Reads CSVs and fetches data from `/payment` and `/reviews` endpoints.  
-3. **Transform** – Cleans, validates, applies referential integrity, SCD2, and soft deletions.  
-4. **Load** – Inserts/updates SQL Server tables.  
-5. **Logging** – Writes progress and errors to log files.  
-6. **Cleanup** – Closes all connections safely.  
+1. **Connect & Create Tables** – Verifies SQL structure.
+2. **Extract** – Reads CSVs and fetches data from `/payment` and `/reviews` endpoints.
+3. **Transform** – Cleans, validates, applies referential integrity, SCD2, and soft deletions.
+4. **Load** – Inserts/updates SQL Server tables.
+5. **Logging** – Writes progress and errors to log files.
+6. **Cleanup** – Closes all connections safely.
 
 ---
 
@@ -129,10 +133,10 @@ Provides endpoints to serve data for ETL and testing.
 
 ## Frameworks
 
-- Flask  
-- Flask-Caching  
-- Pandas  
-- Logging  
+- Flask
+- Flask-Caching
+- Pandas
+- Logging
 
 ## Endpoints
 
@@ -192,6 +196,13 @@ pip install -r requirements.txt
 
 ## 2. Run the API
 
+Before running the API, make sure to **update your dataset path** inside the file:
+
+- **In `api.py` → Lines 9 & 10:**  
+  Replace the file paths with the correct local path to your dataset folder.
+
+Then start the API:
+
 ```bash
 python api.py
 ```
@@ -201,13 +212,20 @@ Server runs on:
 
 ## 3. Run the ETL Script
 
+Before running, also **update your dataset path**:
+
+- **In `ETL_pipeline_Final.py` → Line 23:**  
+  Change it to your local dataset directory path.
+
+Then execute:
+
 ```bash
-python ETL.py
+python ETL_pipeline_Final.py
 ```
 
 ## 4. Monitor Logs
 
-Progress and data quality reports appear in the console or log file.
+Progress and data quality reports will appear in the console or log file.
 
 ✅ Once complete, all cleaned and transformed data will be available in **SQL Server**, ready for analysis in **Power BI**.
 
@@ -217,55 +235,59 @@ Progress and data quality reports appear in the console or log file.
 
 ## Steps
 
-1. Open `dashboard/report.pbix` in Power BI Desktop.  
-2. Connect to SQL Server using your credentials.  
-3. Refresh data to ensure synchronization.  
-4. View and interact with visual insights.  
+1. Open `dashboard.pbix` in Power BI Desktop.
+2. Connect to SQL Server using your credentials.
+3. Refresh data to ensure synchronization.
+4. View and interact with visual insights.
 
 ## Sample KPIs
 
-- Total Revenue  
+- Total Revenue
 - Total Customers
+
 ---
 
 # 📈 Key Insights
 
-## 1. **Steady Growth**
-Revenue showed consistent growth over three years, peaking in **November 2017**. However, a decline in **August–September 2018** suggests potential seasonal or operational factors worth deeper analysis.
+Below are three of the most insightful visuals from the Power BI dashboard, highlighting customer behavior, seller performance, and delivery efficiency across the Olist marketplace.
 
-## 2. **Customer Engagement**
-The platform demonstrates strong customer satisfaction, with **96K unique customers** and an **average review score of 4.09** across all categories.
+---
 
-## 3. **Seller Network**
-A broad and diverse base of **3,095 sellers** across Brazil supports a wide range of product offerings and market resilience.
+### 🟩 **1. Revenue per Month (Sales Trend)**
 
-## 4. **Category & Regional Insights**
-- *“Bed Bath and Table”* dominates total orders, while *“Health Beauty”* and *“Watches Gift”* lead in overall revenue.  
-- **São Paulo**, **Minas Gerais**, and **Paraná** are top-performing states in both orders and revenue generation.
+![Revenue per Month](./images/image1.png)
 
-## 5. **Operational Performance**
-- **93.23%** of orders are delivered on time, contributing to high customer satisfaction.  
-- **97.34%** of all orders are successfully completed, leaving room for optimization of canceled or delayed orders.
+**Insight:**  
+This line chart shows a clear **seasonal sales pattern**, with noticeable peaks around **mid-year (June–August)**.  
+The upward movement during these months reflects higher customer activity — likely tied to seasonal promotions or holidays — followed by a dip toward year-end.  
+It provides a quick snapshot of **revenue stability and growth trends** over time.
+
+---
+
+### 🟦 **2. Sellers Revenue vs Number of Orders (Performance Distribution)**
+
+![Sellers Revenue vs Number of Orders](./images/image2.png)
+
+**Insight:**  
+Each bubble represents a seller.  
+The chart reveals a **long-tail distribution** typical of marketplaces — a few sellers generate very high revenue (top-right), while most maintain smaller, consistent sales (bottom-left).  
+This visualization emphasizes the **diversity in seller performance** and identifies potential top performers.
+
+---
+
+### 🟨 **3. Payment Types (Customer Behavior)**
+
+![Payment Types](./images/image3.png)
+
+**Insight:**  
+The majority of Olist’s transactions — about **74%** — are paid via **credit card**, followed by **boleto (19%)** and **vouchers (5%)**.  
+This highlights customers’ strong reliance on digital payments and provides insight into Olist’s **trusted payment infrastructure**.
+
+---
 
 # 💡 Strategic Suggestions
 
-## 1. **Uncover the Dips**
-Let's dive into the reasons behind the noticeable revenue drop in **August and September 2018**.  
-By understanding the triggers, we can steer clear of such dips in the future and ensure steady growth.
-
-## 2. **Nurture Categories**
-Give extra attention to categories that might not be performing as well.  
-Through focused marketing efforts and engaging campaigns, we can bring them back into the spotlight and boost their performance.
-
-## 3. **Empower Reviews**
-Encourage customers to share their experiences through reviews.  
-This will enhance credibility across categories and build a stronger sense of trust with our customer base.
-
-## 4. **Expand Horizons**
-Explore new regions where we’re not yet prominent.  
-By reaching untapped markets, we can broaden our reach and build a fresh, loyal customer base.
-
-## 5. **Weekend Adventure**
-Leverage the different rhythm of weekend purchasing behavior.  
-Create weekend-specific promotions to capitalize on this trend and maximize engagement during peak leisure times.
-
+- **Marketing:** Focus campaigns around mid-year sales spikes.
+- **Seller Growth:** Identify top-performing sellers for best-practice sharing.
+- **Finance:** Strengthen card partnerships; maintain boleto for inclusivity.
+- **Operations:** Continue investing in reliable delivery and after-sale processes.

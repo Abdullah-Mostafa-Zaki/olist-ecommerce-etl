@@ -6,8 +6,8 @@ from flask import Flask, jsonify, abort
 app = Flask(__name__)
 
 # --- 3.Define file paths
-PAYMENT_FILE = 'E:\downloads\Ecommerce Dataset\Ecommerce Dataset\olist_order_payments_dataset.csv'
-REVIEWS_FILE = 'E:\downloads\Ecommerce Dataset\Ecommerce Dataset\olist_order_reviews_dataset.csv'
+PAYMENT_FILE = r'C:\Users\TINKPAD\OneDrive\Desktop\Atos\Final Project\Ecommerce Dataset\Ecommerce Dataset\olist_order_payments_dataset.csv'
+REVIEWS_FILE = r'C:\Users\TINKPAD\OneDrive\Desktop\Atos\Final Project\Ecommerce Dataset\Ecommerce Dataset\olist_order_reviews_dataset.csv'
 
 ## --- 4. API Endpoint for Payment Data ---
 # This is a 'decorator' that registers the function below it as an API endpoint.

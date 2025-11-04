@@ -20,7 +20,7 @@ warnings.filterwarnings("ignore", message="pandas only supports SQLAlchemy")
 # --------------------------------
 # CONFIG
 # --------------------------------
-BASE_DIR =r"E:\downloads\Ecommerce Dataset\Ecommerce Dataset"
+BASE_DIR =r"C:\Users\TINKPAD\OneDrive\Desktop\Atos\Final Project\Ecommerce Dataset\Ecommerce Dataset"
 REPORT_DIR = os.path.join(BASE_DIR, "reports")
 ERROR_DIR = os.path.join(REPORT_DIR, "errors")
 CLEANED_DIR = os.path.join(REPORT_DIR, "cleaned")
