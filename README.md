@@ -253,14 +253,14 @@ Below are three of the most insightful visuals from the Power BI dashboard, high
 
 ---
 
-### 🟩 **1. Revenue per Month (Sales Trend)**
+### 🟩 **1. Revenue per Year (Sales Trend)**
 
-![Revenue per Month](./images/image1.png)
+![Revenue per Year](./images/image1.png)
 
 **Insight:**  
-This line chart shows a clear **seasonal sales pattern**, with noticeable peaks around **mid-year (June–August)**.  
-The upward movement during these months reflects higher customer activity — likely tied to seasonal promotions or holidays — followed by a dip toward year-end.  
-It provides a quick snapshot of **revenue stability and growth trends** over time.
+This line chart highlights a clear **growth trend from 2016 to 2018**, where revenue steadily increased, reaching its peak in 2018.
+After that, there’s a **sharp decline starting in 2019**, with minimal or no recorded sales activity through 2020.
+This may indicate **data unavailability or a major operational slowdown** after 2018.
 
 ---
 
